@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-tanemaki-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiTanemaki",
+  "ontologySha256": "e0279d09931df5a5e1b2117dc949eadb049e9d829235676c927c9a3697a49a94",
+  "ontologyMetadataSha256": "915f28b546cfbcb34edfe8549bda42f9446c0f227001ced539301946ef2d1dd8",
+  "sdkTreeSha256": "f72064c0068841424b8606688a213737acbe47bc3554dce193a2f01e4e845a3c",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "becb0a8363ec9f42b80d0fcaf91dcd364d3dfd1843751fed463748517ee59812"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "470ecc5c9a4f7520f1667c8f10c24302ae00a5f9a181eac864da1aec86c48b0d"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "3dc49b539e8040e5edcf636883f165adbd35b6de9f104c5ad4a98b529e914857"
+    },
+    {
+      "path": "sdk/ontology/actions/captureSocialSignal.ts",
+      "sha256": "da4f59527f2c38803051b5f52293bf78e8fc805ec642400d465763c8d587fb2f"
+    },
+    {
+      "path": "sdk/ontology/actions/computeDueDiligenceScore.ts",
+      "sha256": "882c063f0db8cd4241c8868e40df65b2bcefbdd929ef1af84e78bd32a7c6d9e1"
+    },
+    {
+      "path": "sdk/ontology/actions/draftGrantProposal.ts",
+      "sha256": "405f9fa8ee4dd82435407bb923803b41f7de3d233ab871db18e601f7ac0224a0"
+    },
+    {
+      "path": "sdk/ontology/actions/recordStewardshipObservation.ts",
+      "sha256": "0d6d9e7c9337d2bb1c77b1cb6c53e671498bd72a904e8c3baa9ddc8b029f6009"
+    },
+    {
+      "path": "sdk/ontology/actions/screenGranteeEligibility.ts",
+      "sha256": "2dce48456abc9d8cdcb36fccddda8ed26a01f203f575d76d6a7be1c4a4394b24"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "7445c9fc96d615fda22068224a8d49c915b5b9c68669b4c603bcc5031973439e"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "3a4e925bced6f7dc26fec742080ff00a35224683c6edf29978c7c2858e09cbf9"
+    },
+    {
+      "path": "sdk/ontology/objects/CharterGate.ts",
+      "sha256": "3c1328dedc61e57b71ce6affb93c72734d76304ccc6e803c9a0257858e4b0aa9"
+    },
+    {
+      "path": "sdk/ontology/objects/DueDiligenceScorecard.ts",
+      "sha256": "a5839e09a923c2c033c9170b5d88c2dd9f2e1a605a2ae0698f8c75ffe9380d2a"
+    },
+    {
+      "path": "sdk/ontology/objects/GrantProposal.ts",
+      "sha256": "f275f4b22db91254df375cfb3221ab87405777e428e63edbb8e3b82c450d5c68"
+    },
+    {
+      "path": "sdk/ontology/objects/GranteeOrganization.ts",
+      "sha256": "cfda212a3511b89e5bb78c9a6b9207767ff97f1b25c83170b9fcf57d7fa70c77"
+    },
+    {
+      "path": "sdk/ontology/objects/SocialSignal.ts",
+      "sha256": "382ab0bb2e258582de2cc325445df68a289a556999421d84db41fc6aaf1572ef"
+    },
+    {
+      "path": "sdk/ontology/objects/StewardshipObservation.ts",
+      "sha256": "62ee8db6f1d69b24930827e0df9f2e0d0395628e55515bbd6a37e00ed1797c71"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
