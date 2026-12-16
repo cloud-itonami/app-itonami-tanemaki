@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace captureSocialSignal {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     capturedAt: {
       displayName: 'CapturedAt';
       multiplicity: false;
@@ -28,6 +34,12 @@ export namespace captureSocialSignal {
       multiplicity: false;
       nullable: false;
       type: 'boolean';
+    };
+    engagementCount: {
+      displayName: 'EngagementCount';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
     };
     entityId: {
       displayName: 'EntityId';
@@ -47,22 +59,16 @@ export namespace captureSocialSignal {
       nullable: false;
       type: 'string';
     };
-    isActive: {
-      displayName: 'IsActive';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
-    };
-    platform: {
-      displayName: 'Platform';
-      multiplicity: false;
-      nullable: false;
       type: 'string';
     };
-    relatedOrgId: {
-      displayName: 'RelatedOrgId';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     sentimentScore: {
@@ -71,8 +77,14 @@ export namespace captureSocialSignal {
       nullable: true;
       type: 'double';
     };
-    signalText: {
-      displayName: 'SignalText';
+    signalType: {
+      displayName: 'SignalType';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    sourcePlatform: {
+      displayName: 'SourcePlatform';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -92,14 +104,18 @@ export namespace captureSocialSignal {
   };
 
   /**
-   * Captures a social-media or community signal via the social_post state machine and associates it with a grantee organization.
+   * Ingests a new public social or community signal as evidence for due-diligence evaluation.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly capturedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly engagementCount: ActionParam.PrimitiveType<'integer'>;
 
     readonly entityId: ActionParam.PrimitiveType<'string'>;
 
@@ -107,15 +123,15 @@ export namespace captureSocialSignal {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly platform: ActionParam.PrimitiveType<'string'>;
-
-    readonly relatedOrgId: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly sentimentScore?: ActionParam.PrimitiveType<'double'> | null;
 
-    readonly signalText: ActionParam.PrimitiveType<'string'>;
+    readonly signalType: ActionParam.PrimitiveType<'string'>;
+
+    readonly sourcePlatform: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +141,7 @@ export namespace captureSocialSignal {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Captures a social-media or community signal via the social_post state machine and associates it with a grantee organization.
+     * Ingests a new public social or community signal as evidence for due-diligence evaluation.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: captureSocialSignal.Params,
@@ -140,30 +156,32 @@ export namespace captureSocialSignal {
 }
 
 /**
- * Captures a social-media or community signal via the social_post state machine and associates it with a grantee organization.
+ * Ingests a new public social or community signal as evidence for due-diligence evaluation.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [capturedAt]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"integer">} engagementCount
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
- * @param {ActionParam.PrimitiveType<"string">} platform
- * @param {ActionParam.PrimitiveType<"string">} relatedOrgId
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"double">} [sentimentScore]
- * @param {ActionParam.PrimitiveType<"string">} signalText
+ * @param {ActionParam.PrimitiveType<"string">} signalType
+ * @param {ActionParam.PrimitiveType<"string">} sourcePlatform
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface captureSocialSignal extends ActionDefinition<captureSocialSignal.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'captureSocialSignal';
-    description: 'Captures a social-media or community signal via the social_post state machine and associates it with a grantee organization.';
+    description: 'Ingests a new public social or community signal as evidence for due-diligence evaluation.';
     displayName: 'Capture Social Signal';
     modifiedEntities: {
       SocialSignal: {

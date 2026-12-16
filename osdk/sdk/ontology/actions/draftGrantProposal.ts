@@ -11,16 +11,16 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace draftGrantProposal {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
-      type: 'timestamp';
-    };
-    draftedAt: {
-      displayName: 'DraftedAt';
-      multiplicity: false;
-      nullable: true;
       type: 'timestamp';
     };
     egressPermitted: {
@@ -47,35 +47,47 @@ export namespace draftGrantProposal {
       nullable: false;
       type: 'string';
     };
-    granteeOrgId: {
-      displayName: 'GranteeOrgId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    isUnsent: {
-      displayName: 'IsUnsent';
+    isDraft: {
+      displayName: 'IsDraft';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
     };
-    proposalStatus: {
-      displayName: 'ProposalStatus';
+    narrativeSummary: {
+      displayName: 'NarrativeSummary';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    proposedAmount: {
-      displayName: 'ProposedAmount';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
-      type: 'double';
+      nullable: true;
+      type: 'string';
     };
-    scorecardId: {
-      displayName: 'ScorecardId';
+    proposalTitle: {
+      displayName: 'ProposalTitle';
       multiplicity: false;
       nullable: false;
       type: 'string';
+    };
+    proposedDurationMonths: {
+      displayName: 'ProposedDurationMonths';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    requestedAmountUsd: {
+      displayName: 'RequestedAmountUsd';
+      multiplicity: false;
+      nullable: false;
+      type: 'double';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -92,12 +104,12 @@ export namespace draftGrantProposal {
   };
 
   /**
-   * Generates an unsent, structurally-advisory grant proposal draft based on a due-diligence scorecard and grantee organization.
+   * Creates a new structurally-advisory grant proposal draft linked to a grantee organization and its scorecard.
    */
   export interface Params {
-    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly draftedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -107,15 +119,19 @@ export namespace draftGrantProposal {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly granteeOrgId: ActionParam.PrimitiveType<'string'>;
+    readonly isDraft?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly isUnsent?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly narrativeSummary?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly proposalStatus?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly proposedAmount: ActionParam.PrimitiveType<'double'>;
+    readonly proposalTitle: ActionParam.PrimitiveType<'string'>;
 
-    readonly scorecardId: ActionParam.PrimitiveType<'string'>;
+    readonly proposedDurationMonths: ActionParam.PrimitiveType<'integer'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly requestedAmountUsd: ActionParam.PrimitiveType<'double'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +141,7 @@ export namespace draftGrantProposal {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Generates an unsent, structurally-advisory grant proposal draft based on a due-diligence scorecard and grantee organization.
+     * Creates a new structurally-advisory grant proposal draft linked to a grantee organization and its scorecard.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: draftGrantProposal.Params,
@@ -140,30 +156,32 @@ export namespace draftGrantProposal {
 }
 
 /**
- * Generates an unsent, structurally-advisory grant proposal draft based on a due-diligence scorecard and grantee organization.
+ * Creates a new structurally-advisory grant proposal draft linked to a grantee organization and its scorecard.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"timestamp">} [draftedAt]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} granteeOrgId
- * @param {ActionParam.PrimitiveType<"boolean">} [isUnsent]
- * @param {ActionParam.PrimitiveType<"string">} [proposalStatus]
- * @param {ActionParam.PrimitiveType<"double">} proposedAmount
- * @param {ActionParam.PrimitiveType<"string">} scorecardId
+ * @param {ActionParam.PrimitiveType<"boolean">} [isDraft]
+ * @param {ActionParam.PrimitiveType<"string">} [narrativeSummary]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} proposalTitle
+ * @param {ActionParam.PrimitiveType<"integer">} proposedDurationMonths
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"double">} requestedAmountUsd
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface draftGrantProposal extends ActionDefinition<draftGrantProposal.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'draftGrantProposal';
-    description: 'Generates an unsent, structurally-advisory grant proposal draft based on a due-diligence scorecard and grantee organization.';
+    description: 'Creates a new structurally-advisory grant proposal draft linked to a grantee organization and its scorecard.';
     displayName: 'Draft Grant Proposal';
     modifiedEntities: {
       GrantProposal: {

@@ -6,111 +6,131 @@
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-tanemaki")
   (:iri-base "https://itonami.cloud/ns/tanemaki-grant-stewardship#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
   (class :tanemaki-grant-stewardship/GranteeOrganization
     (:extends [:kotoba/Resource])
-    (:implements [:tanemaki-grant-stewardship/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :tanemaki-grant-stewardship/entityId)
-    (:required [:tanemaki-grant-stewardship/entityId :tanemaki-grant-stewardship/orgName :tanemaki-grant-stewardship/jurisdiction :tanemaki-grant-stewardship/isNonprofitAligned :tanemaki-grant-stewardship/riderNonContradiction :tanemaki-grant-stewardship/openByDefault :tanemaki-grant-stewardship/receiptLegality])
-    (:invariant "A grantee organization must pass all six charter gates (S1–S6) before a due-diligence scorecard is produced; any single hard-gate failure bl")
-    (:meaning "Defines the hard charter gate evaluation contract for candidate organizations."))
+    (:required [:tanemaki-grant-stewardship/entityId :tanemaki-grant-stewardship/orgName :tanemaki-grant-stewardship/jurisdiction :tanemaki-grant-stewardship/missionCategory :tanemaki-grant-stewardship/foundingYear :tanemaki-grant-stewardship/annualBudgetUsd :tanemaki-grant-stewardship/isTaxExempt])
+    (:invariant "A GranteeOrganization cannot receive a DueDiligenceScorecard with isCharterEligible=true unless all required CharterGate links evaluate to p")
+    (:meaning "Hard gate enforcement"))
 
   (class :tanemaki-grant-stewardship/DueDiligenceScorecard
     (:extends [:kotoba/Resource])
-    (:implements [:tanemaki-grant-stewardship/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :tanemaki-grant-stewardship/entityId)
-    (:required [:tanemaki-grant-stewardship/entityId :tanemaki-grant-stewardship/granteeOrgId :tanemaki-grant-stewardship/compositeScore :tanemaki-grant-stewardship/charterPassCount :tanemaki-grant-stewardship/charterFailCount :tanemaki-grant-stewardship/rubricBreakdown :tanemaki-grant-stewardship/scoredAt])
-    (:invariant "The isAdvisory property on DueDiligenceScorecard and isUnsent on GrantProposal must always be true; no action may set either to false.")
-    (:meaning "Enforces that all Tanemaki outputs are structurally advisory and never constitute a grant decision."))
+    (:required [:tanemaki-grant-stewardship/entityId :tanemaki-grant-stewardship/compositeScore :tanemaki-grant-stewardship/governanceScore :tanemaki-grant-stewardship/financialTransparencyScore :tanemaki-grant-stewardship/impactEvidenceScore :tanemaki-grant-stewardship/riskFlagCount :tanemaki-grant-stewardship/isCharterEligible])
+    (:invariant "A GrantProposal must always have isDraft=true; no action may transition it to a submitted or executed state within this ontology.")
+    (:meaning "Advisory-only constraint"))
 
   (class :tanemaki-grant-stewardship/GrantProposal
     (:extends [:kotoba/Resource])
-    (:implements [:tanemaki-grant-stewardship/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :tanemaki-grant-stewardship/entityId)
-    (:required [:tanemaki-grant-stewardship/entityId :tanemaki-grant-stewardship/granteeOrgId :tanemaki-grant-stewardship/scorecardId :tanemaki-grant-stewardship/proposedAmount :tanemaki-grant-stewardship/proposalStatus :tanemaki-grant-stewardship/isUnsent :tanemaki-grant-stewardship/draftedAt])
-    (:invariant "Every StewardshipObservation must have isPublic set to true and a non-empty sourceLineage; observations from non-public sources are rejected")
-    (:meaning "Guarantees that every due-diligence input traces back to a publicly disclosed observatory source."))
-
-  (class :tanemaki-grant-stewardship/CharterGate
-    (:extends [:kotoba/Resource])
-    (:implements [:tanemaki-grant-stewardship/DomainGovernedArtifact])
-    (:primary-key :tanemaki-grant-stewardship/entityId)
-    (:required [:tanemaki-grant-stewardship/entityId :tanemaki-grant-stewardship/gateCode :tanemaki-grant-stewardship/gateLabel :tanemaki-grant-stewardship/isHardGate :tanemaki-grant-stewardship/charterAnchor :tanemaki-grant-stewardship/description])
-    (:invariant "GrantProposal.proposalStatus may transition only through draft → reviewed → archived; no transition to submitted or approved is permitted in")
-    (:meaning "Enforces the fundamental constraint that Tanemaki cannot submit, vote, or move funds."))
-
-  (class :tanemaki-grant-stewardship/StewardshipObservation
-    (:extends [:kotoba/Resource])
-    (:implements [:tanemaki-grant-stewardship/DomainGovernedArtifact])
-    (:primary-key :tanemaki-grant-stewardship/entityId)
-    (:required [:tanemaki-grant-stewardship/entityId :tanemaki-grant-stewardship/sourceLineage :tanemaki-grant-stewardship/observedOrgId :tanemaki-grant-stewardship/observationType :tanemaki-grant-stewardship/evidenceUrl :tanemaki-grant-stewardship/observedAt :tanemaki-grant-stewardship/isPublic])
-    (:invariant "SocialSignal records contribute to contextual awareness but their sentimentScore is excluded from the compositeScore calculation on DueDilig")
-    (:meaning "Defines the bounded role of social signals as contextual awareness only, never as evaluation evidence."))
+    (:required [:tanemaki-grant-stewardship/entityId :tanemaki-grant-stewardship/proposalTitle :tanemaki-grant-stewardship/requestedAmountUsd :tanemaki-grant-stewardship/proposedDurationMonths :tanemaki-grant-stewardship/narrativeSummary :tanemaki-grant-stewardship/isDraft])
+    (:invariant "Every DueDiligenceScorecard must be linked to at least one SocialSignal via evidenceFromSignal to ensure public-evidence traceability.")
+    (:meaning "Evidence provenance"))
 
   (class :tanemaki-grant-stewardship/SocialSignal
     (:extends [:kotoba/Resource])
-    (:implements [:tanemaki-grant-stewardship/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :tanemaki-grant-stewardship/entityId)
-    (:required [:tanemaki-grant-stewardship/entityId :tanemaki-grant-stewardship/platform :tanemaki-grant-stewardship/signalText :tanemaki-grant-stewardship/relatedOrgId :tanemaki-grant-stewardship/sentimentScore :tanemaki-grant-stewardship/capturedAt :tanemaki-grant-stewardship/isActive])
+    (:required [:tanemaki-grant-stewardship/entityId :tanemaki-grant-stewardship/sourcePlatform :tanemaki-grant-stewardship/signalType :tanemaki-grant-stewardship/engagementCount :tanemaki-grant-stewardship/sentimentScore :tanemaki-grant-stewardship/capturedAt])
+    (:invariant "A StewardshipObservation with severity='critical' must be resolved (isResolved=true) before a GrantProposal can be drafted for the associate")
+    (:meaning "Stewardship lifecycle"))
+
+  (class :tanemaki-grant-stewardship/StewardshipObservation
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :tanemaki-grant-stewardship/entityId)
+    (:required [:tanemaki-grant-stewardship/entityId :tanemaki-grant-stewardship/observationType :tanemaki-grant-stewardship/severity :tanemaki-grant-stewardship/narrative :tanemaki-grant-stewardship/isResolved :tanemaki-grant-stewardship/observedAt])
+    (:invariant "No objectType or ActionType in this ontology may encode investment, equity, or fund-transfer semantics; all outputs are structurally-advisor")
+    (:meaning "Domain boundary"))
+
+  (class :tanemaki-grant-stewardship/CharterGate
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :tanemaki-grant-stewardship/entityId)
+    (:required [:tanemaki-grant-stewardship/entityId :tanemaki-grant-stewardship/gateName :tanemaki-grant-stewardship/gateCategory :tanemaki-grant-stewardship/isRequired :tanemaki-grant-stewardship/evaluationCriteria])
     (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "A social-media or community signal captured by Tanemaki's social_post state machine for contextual awareness during grant evaluation."))
+    (:meaning "A hard eligibility screen derived from the fund charter that a grantee organization must pass."))
 
-  (relation :tanemaki-grant-stewardship/granteeHasScorecard
-    (:from :tanemaki-grant-stewardship/GranteeOrganization)
-    (:to :tanemaki-grant-stewardship/DueDiligenceScorecard)
-    (:foreign-key :tanemaki-grant-stewardship/entityId))
-
-  (relation :tanemaki-grant-stewardship/scorecardSupportsProposal
+  (relation :tanemaki-grant-stewardship/scoredForOrganization
     (:from :tanemaki-grant-stewardship/DueDiligenceScorecard)
-    (:to :tanemaki-grant-stewardship/GrantProposal)
-    (:foreign-key :tanemaki-grant-stewardship/entityId))
-
-  (relation :tanemaki-grant-stewardship/granteeHasObservation
-    (:from :tanemaki-grant-stewardship/GranteeOrganization)
-    (:to :tanemaki-grant-stewardship/StewardshipObservation)
-    (:foreign-key :tanemaki-grant-stewardship/entityId))
-
-  (relation :tanemaki-grant-stewardship/charterGateAppliesToGrantee
-    (:from :tanemaki-grant-stewardship/CharterGate)
     (:to :tanemaki-grant-stewardship/GranteeOrganization)
     (:foreign-key :tanemaki-grant-stewardship/entityId))
 
-  (relation :tanemaki-grant-stewardship/observationFeedsScorecard
-    (:from :tanemaki-grant-stewardship/StewardshipObservation)
-    (:to :tanemaki-grant-stewardship/DueDiligenceScorecard)
+  (relation :tanemaki-grant-stewardship/proposedForOrganization
+    (:from :tanemaki-grant-stewardship/GrantProposal)
+    (:to :tanemaki-grant-stewardship/GranteeOrganization)
     (:foreign-key :tanemaki-grant-stewardship/entityId))
+
+  (relation :tanemaki-grant-stewardship/evidenceFromSignal
+    (:from :tanemaki-grant-stewardship/DueDiligenceScorecard)
+    (:to :tanemaki-grant-stewardship/SocialSignal)
+    (:foreign-key :tanemaki-grant-stewardship/entityId))
+
+  (relation :tanemaki-grant-stewardship/observedForOrganization
+    (:from :tanemaki-grant-stewardship/StewardshipObservation)
+    (:to :tanemaki-grant-stewardship/GranteeOrganization)
+    (:foreign-key :tanemaki-grant-stewardship/entityId))
+
+  (relation :tanemaki-grant-stewardship/gatedByCharter
+    (:from :tanemaki-grant-stewardship/GranteeOrganization)
+    (:to :tanemaki-grant-stewardship/CharterGate)
+    (:foreign-key :tanemaki-grant-stewardship/entityId))
+
+  (cross-relation :tanemaki-grant-stewardship/tanemakiGrantStewardshipToRepositoryAnchor
+    (:from :tanemaki-grant-stewardship/GranteeOrganization)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :tanemaki-grant-stewardship/repositoryAnchorId))
+
+  (cross-relation :tanemaki-grant-stewardship/tanemakiGrantStewardshipToCanonicalParent
+    (:from :tanemaki-grant-stewardship/GranteeOrganization)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :tanemaki-grant-stewardship/canonicalTargetId))
 
   (action :tanemaki-grant-stewardship/screen-grantee-eligibility
     (:target :tanemaki-grant-stewardship/GranteeOrganization)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Runs all six hard charter gates (S1–S6) against a candidate grantee organization and updates the boolean gate-pass properties."))
+    (:meaning "Evaluates a grantee organization against all mandatory charter gates and sets the isCharterEligible flag."))
 
   (action :tanemaki-grant-stewardship/compute-due-diligence-score
     (:target :tanemaki-grant-stewardship/DueDiligenceScorecard)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Aggregates observations and charter gate results into a weighted composite scorecard for a grantee organization."))
+    (:meaning "Calculates weighted rubric scores across governance, financial transparency, and impact dimensions for a grantee organization."))
 
   (action :tanemaki-grant-stewardship/draft-grant-proposal
     (:target :tanemaki-grant-stewardship/GrantProposal)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Generates an unsent, structurally-advisory grant proposal draft based on a due-diligence scorecard and grantee organization."))
+    (:meaning "Creates a new structurally-advisory grant proposal draft linked to a grantee organization and its scorecard."))
 
   (action :tanemaki-grant-stewardship/record-stewardship-observation
     (:target :tanemaki-grant-stewardship/StewardshipObservation)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Ingests a new public-evidence observation from the observatory lineage and links it to a grantee organization."))
+    (:meaning "Logs a new stewardship observation about a grantee organization's conduct or compliance status."))
 
   (action :tanemaki-grant-stewardship/capture-social-signal
     (:target :tanemaki-grant-stewardship/SocialSignal)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Captures a social-media or community signal via the social_post state machine and associates it with a grantee organization."))
+    (:meaning "Ingests a new public social or community signal as evidence for due-diligence evaluation."))
 
 )

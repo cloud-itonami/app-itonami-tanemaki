@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,60 +34,101 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-tanemaki under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
 
 export const objGranteeOrganization = defineObject({
   apiName: "GranteeOrganization",
-  displayName: "Candidate Grantee Organization",
-  pluralDisplayName: "Candidate Grantee Organizations",
-  description: "A real-world nonprofit or public-benefit organization under evaluation for grant eligibility by the Tanemaki steward.",
+  displayName: "Grantee Organization",
+  pluralDisplayName: "Grantee Organizations",
+  description: "A candidate non-profit or public-benefit organization under evaluation for grant eligibility.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -92,14 +136,17 @@ export const objGranteeOrganization = defineObject({
     entityId: str(),
     orgName: str(),
     jurisdiction: str(),
-    isNonprofitAligned: bool(),
-    riderNonContradiction: bool(),
-    openByDefault: bool(),
-    receiptLegality: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    missionCategory: str(),
+    foundingYear: int(),
+    annualBudgetUsd: dbl(),
+    isTaxExempt: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -109,22 +156,25 @@ export const objDueDiligenceScorecard = defineObject({
   apiName: "DueDiligenceScorecard",
   displayName: "Due-Diligence Scorecard",
   pluralDisplayName: "Due-Diligence Scorecards",
-  description: "A weighted public scorecard produced by Tanemaki over a candidate grantee organization, combining hard charter screens with a weighted rubric.",
+  description: "Weighted rubric scorecard computed from public evidence for a candidate grantee organization.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    granteeOrgId: str(),
     compositeScore: dbl(),
-    charterPassCount: int(),
-    charterFailCount: int(),
-    rubricBreakdown: str(),
-    scoredAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    governanceScore: dbl(),
+    financialTransparencyScore: dbl(),
+    impactEvidenceScore: dbl(),
+    riskFlagCount: int(),
+    isCharterEligible: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -132,73 +182,26 @@ export const objDueDiligenceScorecard = defineObject({
 
 export const objGrantProposal = defineObject({
   apiName: "GrantProposal",
-  displayName: "Grant Proposal Draft",
-  pluralDisplayName: "Grant Proposal Drafts",
-  description: "An unsent, structurally-advisory grant proposal draft produced by Tanemaki for a candidate grantee organization.",
+  displayName: "Grant Proposal",
+  pluralDisplayName: "Grant Proposals",
+  description: "An unsent, structurally-advisory grant proposal draft for a candidate organization.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    granteeOrgId: str(),
-    scorecardId: str(),
-    proposedAmount: dbl(),
-    proposalStatus: str(),
-    isUnsent: bool(),
-    draftedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objCharterGate = defineObject({
-  apiName: "CharterGate",
-  displayName: "Charter Eligibility Gate",
-  pluralDisplayName: "Charter Eligibility Gates",
-  description: "A single hard eligibility gate (S1–S6) defined in the Tanemaki charter, used to screen grantee organizations.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    gateCode: str(),
-    gateLabel: str(),
-    isHardGate: bool(),
-    charterAnchor: str(),
-    description: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objStewardshipObservation = defineObject({
-  apiName: "StewardshipObservation",
-  displayName: "Stewardship Observation",
-  pluralDisplayName: "Stewardship Observations",
-  description: "A disclosed public-evidence observation from the observatory lineage used as input to due-diligence scoring.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    sourceLineage: str(),
-    observedOrgId: str(),
-    observationType: str(),
-    evidenceUrl: str(),
-    observedAt: ts(),
-    isPublic: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    proposalTitle: str(),
+    requestedAmountUsd: dbl(),
+    proposedDurationMonths: int(),
+    narrativeSummary: str(),
+    isDraft: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -208,31 +211,86 @@ export const objSocialSignal = defineObject({
   apiName: "SocialSignal",
   displayName: "Social Signal",
   pluralDisplayName: "Social Signals",
-  description: "A social-media or community signal captured by Tanemaki's social_post state machine for contextual awareness during grant evaluation.",
+  description: "A captured public social or community signal used as evidence in due-diligence evaluation.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    platform: str(),
-    signalText: str(),
-    relatedOrgId: str(),
+    sourcePlatform: str(),
+    signalType: str(),
+    engagementCount: int(),
     sentimentScore: dbl(),
     capturedAt: ts(),
-    isActive: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkGranteeHasScorecard = defineLink({
-  apiName: "granteeHasScorecard",
+export const objStewardshipObservation = defineObject({
+  apiName: "StewardshipObservation",
+  displayName: "Stewardship Observation",
+  pluralDisplayName: "Stewardship Observations",
+  description: "A recorded observation by the stewardship organ about a grantee organization's conduct or status.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    observationType: str(),
+    severity: str(),
+    narrative: str(),
+    isResolved: bool(),
+    observedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objCharterGate = defineObject({
+  apiName: "CharterGate",
+  displayName: "Charter Gate",
+  pluralDisplayName: "Charter Gates",
+  description: "A hard eligibility screen derived from the fund charter that a grantee organization must pass.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    gateName: str(),
+    gateCategory: str(),
+    isRequired: bool(),
+    evaluationCriteria: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const linkScoredForOrganization = defineLink({
+  apiName: "scoredForOrganization",
   one: {
-    object: objGranteeOrganization,
+    object: objDueDiligenceScorecard,
     metadata: {
       apiName: "scorecards",
       displayName: "scorecards",
@@ -241,21 +299,21 @@ export const linkGranteeHasScorecard = defineLink({
     },
   },
   toMany: {
-    object: objDueDiligenceScorecard,
+    object: objGranteeOrganization,
     metadata: {
-      apiName: "granteeOrg",
-      displayName: "granteeOrg",
-      pluralDisplayName: "granteeOrg",
+      apiName: "scoredOrganization",
+      displayName: "scoredOrganization",
+      pluralDisplayName: "scoredOrganization",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkScorecardSupportsProposal = defineLink({
-  apiName: "scorecardSupportsProposal",
+export const linkProposedForOrganization = defineLink({
+  apiName: "proposedForOrganization",
   one: {
-    object: objDueDiligenceScorecard,
+    object: objGrantProposal,
     metadata: {
       apiName: "proposals",
       displayName: "proposals",
@@ -264,21 +322,44 @@ export const linkScorecardSupportsProposal = defineLink({
     },
   },
   toMany: {
-    object: objGrantProposal,
+    object: objGranteeOrganization,
     metadata: {
-      apiName: "scorecard",
-      displayName: "scorecard",
-      pluralDisplayName: "scorecard",
+      apiName: "proposedOrganization",
+      displayName: "proposedOrganization",
+      pluralDisplayName: "proposedOrganization",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkGranteeHasObservation = defineLink({
-  apiName: "granteeHasObservation",
+export const linkEvidenceFromSignal = defineLink({
+  apiName: "evidenceFromSignal",
   one: {
-    object: objGranteeOrganization,
+    object: objDueDiligenceScorecard,
+    metadata: {
+      apiName: "evidenceSignals",
+      displayName: "evidenceSignals",
+      pluralDisplayName: "evidenceSignals",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objSocialSignal,
+    metadata: {
+      apiName: "evidenceSource",
+      displayName: "evidenceSource",
+      pluralDisplayName: "evidenceSource",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkObservedForOrganization = defineLink({
+  apiName: "observedForOrganization",
+  one: {
+    object: objStewardshipObservation,
     metadata: {
       apiName: "observations",
       displayName: "observations",
@@ -287,74 +368,97 @@ export const linkGranteeHasObservation = defineLink({
     },
   },
   toMany: {
-    object: objStewardshipObservation,
+    object: objGranteeOrganization,
     metadata: {
-      apiName: "granteeOrg",
-      displayName: "granteeOrg",
-      pluralDisplayName: "granteeOrg",
+      apiName: "observedOrganization",
+      displayName: "observedOrganization",
+      pluralDisplayName: "observedOrganization",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkCharterGateAppliesToGrantee = defineLink({
-  apiName: "charterGateAppliesToGrantee",
+export const linkGatedByCharter = defineLink({
+  apiName: "gatedByCharter",
   one: {
+    object: objGranteeOrganization,
+    metadata: {
+      apiName: "charterGates",
+      displayName: "charterGates",
+      pluralDisplayName: "charterGates",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
     object: objCharterGate,
     metadata: {
-      apiName: "screenedGrantees",
-      displayName: "screenedGrantees",
-      pluralDisplayName: "screenedGrantees",
+      apiName: "gatingCharter",
+      displayName: "gatingCharter",
+      pluralDisplayName: "gatingCharter",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "tanemakiGrantStewardshipToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "tanemakiGrantStewardshipGovernedRecords",
+      displayName: "tanemakiGrantStewardshipGovernedRecords",
+      pluralDisplayName: "tanemakiGrantStewardshipGovernedRecords",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objGranteeOrganization,
     metadata: {
-      apiName: "charterGate",
-      displayName: "charterGate",
-      pluralDisplayName: "charterGate",
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "entityId",
+  manyForeignKeyProperty: "repositoryAnchorId",
 });
 
-export const linkObservationFeedsScorecard = defineLink({
-  apiName: "observationFeedsScorecard",
+export const linkToCanonicalParent = defineLink({
+  apiName: "tanemakiGrantStewardshipToCanonicalParent",
   one: {
-    object: objStewardshipObservation,
+    object: extCanonicalParent as unknown as ObjectType,
     metadata: {
-      apiName: "contributingScorecards",
-      displayName: "contributingScorecards",
-      pluralDisplayName: "contributingScorecards",
+      apiName: "tanemakiGrantStewardshipDomainItems",
+      displayName: "tanemakiGrantStewardshipDomainItems",
+      pluralDisplayName: "tanemakiGrantStewardshipDomainItems",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objDueDiligenceScorecard,
+    object: objGranteeOrganization,
     metadata: {
-      apiName: "observation",
-      displayName: "observation",
-      pluralDisplayName: "observation",
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "entityId",
+  manyForeignKeyProperty: "canonicalTargetId",
 });
 
 export const actionScreenGranteeEligibility = defineCreateObjectAction({
   objectType: objGranteeOrganization,
   apiName: "screen-grantee-eligibility",
   displayName: "Screen Grantee Eligibility",
-  description: "Runs all six hard charter gates (S1–S6) against a candidate grantee organization and updates the boolean gate-pass properties.",
+  description: "Evaluates a grantee organization against all mandatory charter gates and sets the isCharterEligible flag.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     orgName: reqStr(),
     jurisdiction: reqStr(),
-    isNonprofitAligned: reqBool(),
+    missionCategory: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -367,13 +471,13 @@ export const actionComputeDueDiligenceScore = defineCreateObjectAction({
   objectType: objDueDiligenceScorecard,
   apiName: "compute-due-diligence-score",
   displayName: "Compute Due-Diligence Score",
-  description: "Aggregates observations and charter gate results into a weighted composite scorecard for a grantee organization.",
+  description: "Calculates weighted rubric scores across governance, financial transparency, and impact dimensions for a grantee organization.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    granteeOrgId: reqStr(),
     compositeScore: reqDbl(),
-    charterPassCount: reqInt(),
+    governanceScore: reqDbl(),
+    financialTransparencyScore: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -386,13 +490,13 @@ export const actionDraftGrantProposal = defineCreateObjectAction({
   objectType: objGrantProposal,
   apiName: "draft-grant-proposal",
   displayName: "Draft Grant Proposal",
-  description: "Generates an unsent, structurally-advisory grant proposal draft based on a due-diligence scorecard and grantee organization.",
+  description: "Creates a new structurally-advisory grant proposal draft linked to a grantee organization and its scorecard.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    granteeOrgId: reqStr(),
-    scorecardId: reqStr(),
-    proposedAmount: reqDbl(),
+    proposalTitle: reqStr(),
+    requestedAmountUsd: reqDbl(),
+    proposedDurationMonths: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -405,13 +509,13 @@ export const actionRecordStewardshipObservation = defineCreateObjectAction({
   objectType: objStewardshipObservation,
   apiName: "record-stewardship-observation",
   displayName: "Record Stewardship Observation",
-  description: "Ingests a new public-evidence observation from the observatory lineage and links it to a grantee organization.",
+  description: "Logs a new stewardship observation about a grantee organization's conduct or compliance status.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    sourceLineage: reqStr(),
-    observedOrgId: reqStr(),
     observationType: reqStr(),
+    severity: reqStr(),
+    narrative: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -424,13 +528,13 @@ export const actionCaptureSocialSignal = defineCreateObjectAction({
   objectType: objSocialSignal,
   apiName: "capture-social-signal",
   displayName: "Capture Social Signal",
-  description: "Captures a social-media or community signal via the social_post state machine and associates it with a grantee organization.",
+  description: "Ingests a new public social or community signal as evidence for due-diligence evaluation.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    platform: reqStr(),
-    signalText: reqStr(),
-    relatedOrgId: reqStr(),
+    sourcePlatform: reqStr(),
+    signalType: reqStr(),
+    engagementCount: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

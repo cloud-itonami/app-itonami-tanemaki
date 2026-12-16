@@ -2,8 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { GranteeOrganization } from './GranteeOrganization.js';
-import type { GrantProposal } from './GrantProposal.js';
-import type { StewardshipObservation } from './StewardshipObservation.js';
+import type { SocialSignal } from './SocialSignal.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,39 +18,35 @@ import type {
 
 export namespace DueDiligenceScorecard {
   export type PropertyKeys =
-    | 'charterFailCount'
-    | 'charterPassCount'
+    | 'canonicalTargetId'
     | 'compositeScore'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
+    | 'financialTransparencyScore'
+    | 'governanceScore'
     | 'governanceStatus'
-    | 'granteeOrgId'
-    | 'rubricBreakdown'
-    | 'scoredAt'
+    | 'impactEvidenceScore'
+    | 'isCharterEligible'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'riskFlagCount'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly granteeOrg: $SingleLinkAccessor<GranteeOrganization>;
-    readonly observation: $SingleLinkAccessor<StewardshipObservation>;
-    readonly proposals: GrantProposal.ObjectSet;
+    readonly evidenceSignals: SocialSignal.ObjectSet;
+    readonly scorecards: GranteeOrganization.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CharterFailCount'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly charterFailCount: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'CharterPassCount'
-     */
-    readonly charterPassCount: $PropType['integer'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -85,27 +80,51 @@ export namespace DueDiligenceScorecard {
     /**
      *   property status: active
      *
+     *   display name: 'FinancialTransparencyScore'
+     */
+    readonly financialTransparencyScore: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'GovernanceScore'
+     */
+    readonly governanceScore: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'GranteeOrgId'
+     *   display name: 'ImpactEvidenceScore'
      */
-    readonly granteeOrgId: $PropType['string'] | undefined;
+    readonly impactEvidenceScore: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RubricBreakdown'
+     *   display name: 'IsCharterEligible'
      */
-    readonly rubricBreakdown: $PropType['string'] | undefined;
+    readonly isCharterEligible: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ScoredAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly scoredAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RiskFlagCount'
+     */
+    readonly riskFlagCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -148,7 +167,7 @@ export interface DueDiligenceScorecard extends $ObjectTypeDefinition {
     strictProps: DueDiligenceScorecard.StrictProps;
     requiredProps: 'entityId';
     apiName: 'DueDiligenceScorecard';
-    description: 'A weighted public scorecard produced by Tanemaki over a candidate grantee organization, combining hard charter screens with a weighted rubric.';
+    description: 'Weighted rubric scorecard computed from public evidence for a candidate grantee organization.';
     displayName: 'Due-Diligence Scorecard';
     icon: {
       type: 'blueprint';
@@ -157,15 +176,14 @@ export interface DueDiligenceScorecard extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      granteeOrg: $ObjectMetadata.Link<GranteeOrganization, false>;
-      observation: $ObjectMetadata.Link<StewardshipObservation, false>;
-      proposals: $ObjectMetadata.Link<GrantProposal, true>;
+      evidenceSignals: $ObjectMetadata.Link<SocialSignal, true>;
+      scorecards: $ObjectMetadata.Link<GranteeOrganization, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -174,15 +192,9 @@ export interface DueDiligenceScorecard extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CharterFailCount'
+       *   display name: 'CanonicalTargetId'
        */
-      charterFailCount: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'CharterPassCount'
-       */
-      charterPassCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -216,27 +228,51 @@ export interface DueDiligenceScorecard extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'FinancialTransparencyScore'
+       */
+      financialTransparencyScore: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'GovernanceScore'
+       */
+      governanceScore: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'GranteeOrgId'
+       *   display name: 'ImpactEvidenceScore'
        */
-      granteeOrgId: $PropertyDef<'string', 'nullable', 'single'>;
+      impactEvidenceScore: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RubricBreakdown'
+       *   display name: 'IsCharterEligible'
        */
-      rubricBreakdown: $PropertyDef<'string', 'nullable', 'single'>;
+      isCharterEligible: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScoredAt'
+       *   display name: 'OntologyVerificationState'
        */
-      scoredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RiskFlagCount'
+       */
+      riskFlagCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *

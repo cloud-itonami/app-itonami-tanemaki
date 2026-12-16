@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { DueDiligenceScorecard } from './DueDiligenceScorecard.js';
+import type { GranteeOrganization } from './GranteeOrganization.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,37 +17,39 @@ import type {
 
 export namespace GrantProposal {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'draftedAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'granteeOrgId'
-    | 'isUnsent'
-    | 'proposalStatus'
-    | 'proposedAmount'
-    | 'scorecardId'
+    | 'isDraft'
+    | 'narrativeSummary'
+    | 'ontologyVerificationState'
+    | 'proposalTitle'
+    | 'proposedDurationMonths'
+    | 'repositoryAnchorId'
+    | 'requestedAmountUsd'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly scorecard: $SingleLinkAccessor<DueDiligenceScorecard>;
+    readonly proposals: GranteeOrganization.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CreatedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly createdAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'DraftedAt'
+     *   display name: 'CreatedAt'
      */
-    readonly draftedAt: $PropType['timestamp'] | undefined;
+    readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -75,33 +77,45 @@ export namespace GrantProposal {
     /**
      *   property status: active
      *
-     *   display name: 'GranteeOrgId'
+     *   display name: 'IsDraft'
      */
-    readonly granteeOrgId: $PropType['string'] | undefined;
+    readonly isDraft: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsUnsent'
+     *   display name: 'NarrativeSummary'
      */
-    readonly isUnsent: $PropType['boolean'] | undefined;
+    readonly narrativeSummary: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProposalStatus'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly proposalStatus: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProposedAmount'
+     *   display name: 'ProposalTitle'
      */
-    readonly proposedAmount: $PropType['double'] | undefined;
+    readonly proposalTitle: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ScorecardId'
+     *   display name: 'ProposedDurationMonths'
      */
-    readonly scorecardId: $PropType['string'] | undefined;
+    readonly proposedDurationMonths: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RequestedAmountUsd'
+     */
+    readonly requestedAmountUsd: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -144,8 +158,8 @@ export interface GrantProposal extends $ObjectTypeDefinition {
     strictProps: GrantProposal.StrictProps;
     requiredProps: 'entityId';
     apiName: 'GrantProposal';
-    description: 'An unsent, structurally-advisory grant proposal draft produced by Tanemaki for a candidate grantee organization.';
-    displayName: 'Grant Proposal Draft';
+    description: 'An unsent, structurally-advisory grant proposal draft for a candidate organization.';
+    displayName: 'Grant Proposal';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,13 +167,13 @@ export interface GrantProposal extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      scorecard: $ObjectMetadata.Link<DueDiligenceScorecard, false>;
+      proposals: $ObjectMetadata.Link<GranteeOrganization, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -168,15 +182,15 @@ export interface GrantProposal extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CreatedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'DraftedAt'
+       *   display name: 'CreatedAt'
        */
-      draftedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -204,33 +218,45 @@ export interface GrantProposal extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GranteeOrgId'
+       *   display name: 'IsDraft'
        */
-      granteeOrgId: $PropertyDef<'string', 'nullable', 'single'>;
+      isDraft: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsUnsent'
+       *   display name: 'NarrativeSummary'
        */
-      isUnsent: $PropertyDef<'boolean', 'nullable', 'single'>;
+      narrativeSummary: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProposalStatus'
+       *   display name: 'OntologyVerificationState'
        */
-      proposalStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProposedAmount'
+       *   display name: 'ProposalTitle'
        */
-      proposedAmount: $PropertyDef<'double', 'nullable', 'single'>;
+      proposalTitle: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScorecardId'
+       *   display name: 'ProposedDurationMonths'
        */
-      scorecardId: $PropertyDef<'string', 'nullable', 'single'>;
+      proposedDurationMonths: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RequestedAmountUsd'
+       */
+      requestedAmountUsd: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -11,17 +11,11 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace computeDueDiligenceScore {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    charterFailCount: {
-      displayName: 'CharterFailCount';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
-      type: 'integer';
-    };
-    charterPassCount: {
-      displayName: 'CharterPassCount';
-      multiplicity: false;
-      nullable: false;
-      type: 'integer';
+      type: 'string';
     };
     compositeScore: {
       displayName: 'CompositeScore';
@@ -53,29 +47,53 @@ export namespace computeDueDiligenceScore {
       nullable: false;
       type: 'string';
     };
+    financialTransparencyScore: {
+      displayName: 'FinancialTransparencyScore';
+      multiplicity: false;
+      nullable: false;
+      type: 'double';
+    };
+    governanceScore: {
+      displayName: 'GovernanceScore';
+      multiplicity: false;
+      nullable: false;
+      type: 'double';
+    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    granteeOrgId: {
-      displayName: 'GranteeOrgId';
+    impactEvidenceScore: {
+      displayName: 'ImpactEvidenceScore';
       multiplicity: false;
-      nullable: false;
-      type: 'string';
+      nullable: true;
+      type: 'double';
     };
-    rubricBreakdown: {
-      displayName: 'RubricBreakdown';
+    isCharterEligible: {
+      displayName: 'IsCharterEligible';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    scoredAt: {
-      displayName: 'ScoredAt';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
+    };
+    riskFlagCount: {
+      displayName: 'RiskFlagCount';
+      multiplicity: false;
+      nullable: true;
+      type: 'integer';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -92,12 +110,10 @@ export namespace computeDueDiligenceScore {
   };
 
   /**
-   * Aggregates observations and charter gate results into a weighted composite scorecard for a grantee organization.
+   * Calculates weighted rubric scores across governance, financial transparency, and impact dimensions for a grantee organization.
    */
   export interface Params {
-    readonly charterFailCount?: ActionParam.PrimitiveType<'integer'> | null;
-
-    readonly charterPassCount: ActionParam.PrimitiveType<'integer'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly compositeScore: ActionParam.PrimitiveType<'double'>;
 
@@ -109,13 +125,21 @@ export namespace computeDueDiligenceScore {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
+    readonly financialTransparencyScore: ActionParam.PrimitiveType<'double'>;
+
+    readonly governanceScore: ActionParam.PrimitiveType<'double'>;
+
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly granteeOrgId: ActionParam.PrimitiveType<'string'>;
+    readonly impactEvidenceScore?: ActionParam.PrimitiveType<'double'> | null;
 
-    readonly rubricBreakdown?: ActionParam.PrimitiveType<'string'> | null;
+    readonly isCharterEligible?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly scoredAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly riskFlagCount?: ActionParam.PrimitiveType<'integer'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +149,7 @@ export namespace computeDueDiligenceScore {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Aggregates observations and charter gate results into a weighted composite scorecard for a grantee organization.
+     * Calculates weighted rubric scores across governance, financial transparency, and impact dimensions for a grantee organization.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: computeDueDiligenceScore.Params,
@@ -140,30 +164,33 @@ export namespace computeDueDiligenceScore {
 }
 
 /**
- * Aggregates observations and charter gate results into a weighted composite scorecard for a grantee organization.
+ * Calculates weighted rubric scores across governance, financial transparency, and impact dimensions for a grantee organization.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"integer">} [charterFailCount]
- * @param {ActionParam.PrimitiveType<"integer">} charterPassCount
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"double">} compositeScore
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
+ * @param {ActionParam.PrimitiveType<"double">} financialTransparencyScore
+ * @param {ActionParam.PrimitiveType<"double">} governanceScore
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} granteeOrgId
- * @param {ActionParam.PrimitiveType<"string">} [rubricBreakdown]
- * @param {ActionParam.PrimitiveType<"timestamp">} [scoredAt]
+ * @param {ActionParam.PrimitiveType<"double">} [impactEvidenceScore]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isCharterEligible]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"integer">} [riskFlagCount]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface computeDueDiligenceScore extends ActionDefinition<computeDueDiligenceScore.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'computeDueDiligenceScore';
-    description: 'Aggregates observations and charter gate results into a weighted composite scorecard for a grantee organization.';
+    description: 'Calculates weighted rubric scores across governance, financial transparency, and impact dimensions for a grantee organization.';
     displayName: 'Compute Due-Diligence Score';
     modifiedEntities: {
       DueDiligenceScorecard: {

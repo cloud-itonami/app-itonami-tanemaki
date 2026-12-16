@@ -13,8 +13,10 @@ export * as $Interfaces from './ontology/interfaces.js';
 export {
   CharterGate,
   DueDiligenceScorecard,
+  RepositoryAnchor,
   GranteeOrganization,
   GrantProposal,
+  SekaiShushuDomain,
   SocialSignal,
   StewardshipObservation,
 } from './ontology/objects.js';
