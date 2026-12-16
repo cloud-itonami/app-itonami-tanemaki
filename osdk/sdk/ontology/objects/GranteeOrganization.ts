@@ -2,8 +2,11 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { DueDiligenceScorecard } from './DueDiligenceScorecard.js';
+import type { GrantProposal } from './GrantProposal.js';
 import type { StewardshipObservation } from './StewardshipObservation.js';
 import type { CharterGate } from './CharterGate.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,27 +22,45 @@ import type {
 
 export namespace GranteeOrganization {
   export type PropertyKeys =
+    | 'annualBudgetUsd'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
+    | 'foundingYear'
     | 'governanceStatus'
-    | 'isNonprofitAligned'
+    | 'isTaxExempt'
     | 'jurisdiction'
-    | 'openByDefault'
+    | 'missionCategory'
+    | 'ontologyVerificationState'
     | 'orgName'
-    | 'receiptLegality'
-    | 'riderNonContradiction'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly charterGate: $SingleLinkAccessor<CharterGate>;
-    readonly observations: StewardshipObservation.ObjectSet;
-    readonly scorecards: DueDiligenceScorecard.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly charterGates: CharterGate.ObjectSet;
+    readonly observedOrganization: $SingleLinkAccessor<StewardshipObservation>;
+    readonly proposedOrganization: $SingleLinkAccessor<GrantProposal>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
+    readonly scoredOrganization: $SingleLinkAccessor<DueDiligenceScorecard>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'AnnualBudgetUsd'
+     */
+    readonly annualBudgetUsd: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -67,15 +88,21 @@ export namespace GranteeOrganization {
     /**
      *   property status: active
      *
+     *   display name: 'FoundingYear'
+     */
+    readonly foundingYear: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsNonprofitAligned'
+     *   display name: 'IsTaxExempt'
      */
-    readonly isNonprofitAligned: $PropType['boolean'] | undefined;
+    readonly isTaxExempt: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -85,9 +112,15 @@ export namespace GranteeOrganization {
     /**
      *   property status: active
      *
-     *   display name: 'OpenByDefault'
+     *   display name: 'MissionCategory'
      */
-    readonly openByDefault: $PropType['boolean'] | undefined;
+    readonly missionCategory: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -97,15 +130,9 @@ export namespace GranteeOrganization {
     /**
      *   property status: active
      *
-     *   display name: 'ReceiptLegality'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly receiptLegality: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'RiderNonContradiction'
-     */
-    readonly riderNonContradiction: $PropType['boolean'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -148,8 +175,8 @@ export interface GranteeOrganization extends $ObjectTypeDefinition {
     strictProps: GranteeOrganization.StrictProps;
     requiredProps: 'entityId';
     apiName: 'GranteeOrganization';
-    description: 'A real-world nonprofit or public-benefit organization under evaluation for grant eligibility by the Tanemaki steward.';
-    displayName: 'Candidate Grantee Organization';
+    description: 'A candidate non-profit or public-benefit organization under evaluation for grant eligibility.';
+    displayName: 'Grantee Organization';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -157,20 +184,35 @@ export interface GranteeOrganization extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      charterGate: $ObjectMetadata.Link<CharterGate, false>;
-      observations: $ObjectMetadata.Link<StewardshipObservation, true>;
-      scorecards: $ObjectMetadata.Link<DueDiligenceScorecard, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      charterGates: $ObjectMetadata.Link<CharterGate, true>;
+      observedOrganization: $ObjectMetadata.Link<StewardshipObservation, false>;
+      proposedOrganization: $ObjectMetadata.Link<GrantProposal, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
+      scoredOrganization: $ObjectMetadata.Link<DueDiligenceScorecard, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'AnnualBudgetUsd'
+       */
+      annualBudgetUsd: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -198,15 +240,21 @@ export interface GranteeOrganization extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'FoundingYear'
+       */
+      foundingYear: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsNonprofitAligned'
+       *   display name: 'IsTaxExempt'
        */
-      isNonprofitAligned: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isTaxExempt: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -216,9 +264,15 @@ export interface GranteeOrganization extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'OpenByDefault'
+       *   display name: 'MissionCategory'
        */
-      openByDefault: $PropertyDef<'boolean', 'nullable', 'single'>;
+      missionCategory: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -228,15 +282,9 @@ export interface GranteeOrganization extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ReceiptLegality'
+       *   display name: 'RepositoryAnchorId'
        */
-      receiptLegality: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'RiderNonContradiction'
-       */
-      riderNonContradiction: $PropertyDef<'boolean', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

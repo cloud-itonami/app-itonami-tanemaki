@@ -2,7 +2,7 @@
   "actionTypes": {
     "capture-social-signal": {
       "apiName": "capture-social-signal",
-      "description": "Captures a social-media or community signal via the social_post state machine and associates it with a grantee organization.",
+      "description": "Ingests a new public social or community signal as evidence for due-diligence evaluation.",
       "displayName": "Capture Social Signal",
       "operations": [
         {
@@ -11,6 +11,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "capturedAt": {
           "dataType": {
             "type": "timestamp"
@@ -35,6 +44,15 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "engagementCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "EngagementCount",
           "required": true,
           "typeClasses": []
         },
@@ -109,31 +127,22 @@
             }
           }
         },
-        "isActive": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "IsActive",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "platform": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "Platform",
-          "required": true,
-          "typeClasses": []
-        },
-        "relatedOrgId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "RelatedOrgId",
-          "required": true,
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "sentimentScore": {
@@ -145,12 +154,21 @@
           "required": false,
           "typeClasses": []
         },
-        "signalText": {
+        "signalType": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SignalText",
+          "displayName": "SignalType",
+          "required": true,
+          "typeClasses": []
+        },
+        "sourcePlatform": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SourcePlatform",
           "required": true,
           "typeClasses": []
         },
@@ -178,7 +196,7 @@
     },
     "compute-due-diligence-score": {
       "apiName": "compute-due-diligence-score",
-      "description": "Aggregates observations and charter gate results into a weighted composite scorecard for a grantee organization.",
+      "description": "Calculates weighted rubric scores across governance, financial transparency, and impact dimensions for a grantee organization.",
       "displayName": "Compute Due-Diligence Score",
       "operations": [
         {
@@ -187,22 +205,13 @@
         }
       ],
       "parameters": {
-        "charterFailCount": {
+        "canonicalTargetId": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "CharterFailCount",
+          "displayName": "CanonicalTargetId",
           "required": false,
-          "typeClasses": []
-        },
-        "charterPassCount": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "CharterPassCount",
-          "required": true,
           "typeClasses": []
         },
         "compositeScore": {
@@ -268,6 +277,24 @@
             }
           }
         },
+        "financialTransparencyScore": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "FinancialTransparencyScore",
+          "required": true,
+          "typeClasses": []
+        },
+        "governanceScore": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "GovernanceScore",
+          "required": true,
+          "typeClasses": []
+        },
         "governanceStatus": {
           "dataType": {
             "type": "string"
@@ -303,30 +330,48 @@
             }
           }
         },
-        "granteeOrgId": {
+        "impactEvidenceScore": {
           "dataType": {
-            "type": "string"
+            "type": "double"
           },
           "description": "",
-          "displayName": "GranteeOrgId",
-          "required": true,
-          "typeClasses": []
-        },
-        "rubricBreakdown": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "RubricBreakdown",
+          "displayName": "ImpactEvidenceScore",
           "required": false,
           "typeClasses": []
         },
-        "scoredAt": {
+        "isCharterEligible": {
           "dataType": {
-            "type": "timestamp"
+            "type": "boolean"
           },
           "description": "",
-          "displayName": "ScoredAt",
+          "displayName": "IsCharterEligible",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "riskFlagCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "RiskFlagCount",
           "required": false,
           "typeClasses": []
         },
@@ -354,7 +399,7 @@
     },
     "draft-grant-proposal": {
       "apiName": "draft-grant-proposal",
-      "description": "Generates an unsent, structurally-advisory grant proposal draft based on a due-diligence scorecard and grantee organization.",
+      "description": "Creates a new structurally-advisory grant proposal draft linked to a grantee organization and its scorecard.",
       "displayName": "Draft Grant Proposal",
       "operations": [
         {
@@ -363,6 +408,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -370,15 +424,6 @@
           "description": "",
           "displayName": "CreatedAt",
           "required": true,
-          "typeClasses": []
-        },
-        "draftedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "DraftedAt",
-          "required": false,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -461,48 +506,66 @@
             }
           }
         },
-        "granteeOrgId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GranteeOrgId",
-          "required": true,
-          "typeClasses": []
-        },
-        "isUnsent": {
+        "isDraft": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsUnsent",
+          "displayName": "IsDraft",
           "required": false,
           "typeClasses": []
         },
-        "proposalStatus": {
+        "narrativeSummary": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ProposalStatus",
+          "displayName": "NarrativeSummary",
           "required": false,
           "typeClasses": []
         },
-        "proposedAmount": {
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "proposalTitle": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ProposalTitle",
+          "required": true,
+          "typeClasses": []
+        },
+        "proposedDurationMonths": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "ProposedDurationMonths",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "requestedAmountUsd": {
           "dataType": {
             "type": "double"
           },
           "description": "",
-          "displayName": "ProposedAmount",
-          "required": true,
-          "typeClasses": []
-        },
-        "scorecardId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ScorecardId",
+          "displayName": "RequestedAmountUsd",
           "required": true,
           "typeClasses": []
         },
@@ -530,7 +593,7 @@
     },
     "record-stewardship-observation": {
       "apiName": "record-stewardship-observation",
-      "description": "Ingests a new public-evidence observation from the observatory lineage and links it to a grantee organization.",
+      "description": "Logs a new stewardship observation about a grantee organization's conduct or compliance status.",
       "displayName": "Record Stewardship Observation",
       "operations": [
         {
@@ -539,6 +602,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -564,15 +636,6 @@
           "description": "",
           "displayName": "EntityId",
           "required": true,
-          "typeClasses": []
-        },
-        "evidenceUrl": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EvidenceUrl",
-          "required": false,
           "typeClasses": []
         },
         "executionMode": {
@@ -637,13 +700,22 @@
             }
           }
         },
-        "isPublic": {
+        "isResolved": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsPublic",
+          "displayName": "IsResolved",
           "required": false,
+          "typeClasses": []
+        },
+        "narrative": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Narrative",
+          "required": true,
           "typeClasses": []
         },
         "observationType": {
@@ -664,21 +736,30 @@
           "required": false,
           "typeClasses": []
         },
-        "observedOrgId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ObservedOrgId",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
-        "sourceLineage": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SourceLineage",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "severity": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Severity",
           "required": true,
           "typeClasses": []
         },
@@ -706,7 +787,7 @@
     },
     "screen-grantee-eligibility": {
       "apiName": "screen-grantee-eligibility",
-      "description": "Runs all six hard charter gates (S1–S6) against a candidate grantee organization and updates the boolean gate-pass properties.",
+      "description": "Evaluates a grantee organization against all mandatory charter gates and sets the isCharterEligible flag.",
       "displayName": "Screen Grantee Eligibility",
       "operations": [
         {
@@ -715,6 +796,24 @@
         }
       ],
       "parameters": {
+        "annualBudgetUsd": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "AnnualBudgetUsd",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -769,6 +868,15 @@
             }
           }
         },
+        "foundingYear": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "FoundingYear",
+          "required": false,
+          "typeClasses": []
+        },
         "governanceStatus": {
           "dataType": {
             "type": "string"
@@ -804,13 +912,13 @@
             }
           }
         },
-        "isNonprofitAligned": {
+        "isTaxExempt": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsNonprofitAligned",
-          "required": true,
+          "displayName": "IsTaxExempt",
+          "required": false,
           "typeClasses": []
         },
         "jurisdiction": {
@@ -822,12 +930,21 @@
           "required": true,
           "typeClasses": []
         },
-        "openByDefault": {
+        "missionCategory": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "OpenByDefault",
+          "displayName": "MissionCategory",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
@@ -840,21 +957,12 @@
           "required": true,
           "typeClasses": []
         },
-        "receiptLegality": {
+        "repositoryAnchorId": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "ReceiptLegality",
-          "required": false,
-          "typeClasses": []
-        },
-        "riderNonContradiction": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "RiderNonContradiction",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -883,117 +991,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-tanemaki under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "CharterGate": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1002,10 +1102,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "screenedGrantees",
-          "cardinality": "MANY",
-          "displayName": "screenedGrantees",
-          "linkTypeRid": "ri.CharterGate.charter-gate-applies-to-grantee.GranteeOrganization",
+          "apiName": "gatingCharter",
+          "cardinality": "ONE",
+          "displayName": "gatingCharter",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.GranteeOrganization.gated-by-charter.CharterGate",
           "objectTypeApiName": "GranteeOrganization",
           "status": "ACTIVE"
         }
@@ -1014,8 +1115,8 @@
         "aliases": [],
         "apiName": "CharterGate",
         "datasources": [],
-        "description": "A single hard eligibility gate (S1–S6) defined in the Tanemaki charter, used to screen grantee organizations.",
-        "displayName": "Charter Eligibility Gate",
+        "description": "A hard eligibility screen derived from the fund charter that a grantee organization must pass.",
+        "displayName": "Charter Gate",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1024,12 +1125,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "charterAnchor": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CharterAnchor",
-            "rid": "ri.CharterGate.charterAnchor",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.CharterGate.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1042,18 +1143,6 @@
             },
             "displayName": "CreatedAt",
             "rid": "ri.CharterGate.createdAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "description": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "Description",
-            "rid": "ri.CharterGate.description",
             "status": {
               "type": "active"
             },
@@ -1084,6 +1173,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "evaluationCriteria": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EvaluationCriteria",
+            "rid": "ri.CharterGate.evaluationCriteria",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -1096,24 +1197,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "gateCode": {
+          "gateCategory": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "GateCode",
-            "rid": "ri.CharterGate.gateCode",
+            "displayName": "GateCategory",
+            "rid": "ri.CharterGate.gateCategory",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "gateLabel": {
+          "gateName": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "GateLabel",
-            "rid": "ri.CharterGate.gateLabel",
+            "displayName": "GateName",
+            "rid": "ri.CharterGate.gateName",
             "status": {
               "type": "active"
             },
@@ -1132,12 +1233,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isHardGate": {
+          "isRequired": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsHardGate",
-            "rid": "ri.CharterGate.isHardGate",
+            "displayName": "IsRequired",
+            "rid": "ri.CharterGate.isRequired",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.CharterGate.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.CharterGate.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1178,7 +1303,7 @@
     "DueDiligenceScorecard": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1187,29 +1312,19 @@
       },
       "linkTypes": [
         {
-          "apiName": "granteeOrg",
-          "cardinality": "ONE",
-          "displayName": "granteeOrg",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.GranteeOrganization.grantee-has-scorecard.DueDiligenceScorecard",
+          "apiName": "scorecards",
+          "cardinality": "MANY",
+          "displayName": "scorecards",
+          "linkTypeRid": "ri.DueDiligenceScorecard.scored-for-organization.GranteeOrganization",
           "objectTypeApiName": "GranteeOrganization",
           "status": "ACTIVE"
         },
         {
-          "apiName": "proposals",
+          "apiName": "evidenceSignals",
           "cardinality": "MANY",
-          "displayName": "proposals",
-          "linkTypeRid": "ri.DueDiligenceScorecard.scorecard-supports-proposal.GrantProposal",
-          "objectTypeApiName": "GrantProposal",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "observation",
-          "cardinality": "ONE",
-          "displayName": "observation",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.StewardshipObservation.observation-feeds-scorecard.DueDiligenceScorecard",
-          "objectTypeApiName": "StewardshipObservation",
+          "displayName": "evidenceSignals",
+          "linkTypeRid": "ri.DueDiligenceScorecard.evidence-from-signal.SocialSignal",
+          "objectTypeApiName": "SocialSignal",
           "status": "ACTIVE"
         }
       ],
@@ -1217,7 +1332,7 @@
         "aliases": [],
         "apiName": "DueDiligenceScorecard",
         "datasources": [],
-        "description": "A weighted public scorecard produced by Tanemaki over a candidate grantee organization, combining hard charter screens with a weighted rubric.",
+        "description": "Weighted rubric scorecard computed from public evidence for a candidate grantee organization.",
         "displayName": "Due-Diligence Scorecard",
         "icon": {
           "color": "#2D72D2",
@@ -1227,24 +1342,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "charterFailCount": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "CharterFailCount",
-            "rid": "ri.DueDiligenceScorecard.charterFailCount",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "charterPassCount": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "CharterPassCount",
-            "rid": "ri.DueDiligenceScorecard.charterPassCount",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.DueDiligenceScorecard.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1311,6 +1414,30 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "financialTransparencyScore": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "FinancialTransparencyScore",
+            "rid": "ri.DueDiligenceScorecard.financialTransparencyScore",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceScore": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "GovernanceScore",
+            "rid": "ri.DueDiligenceScorecard.governanceScore",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1323,36 +1450,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "granteeOrgId": {
+          "impactEvidenceScore": {
             "dataType": {
-              "type": "string"
+              "type": "double"
             },
-            "displayName": "GranteeOrgId",
-            "rid": "ri.DueDiligenceScorecard.granteeOrgId",
+            "displayName": "ImpactEvidenceScore",
+            "rid": "ri.DueDiligenceScorecard.impactEvidenceScore",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "rubricBreakdown": {
+          "isCharterEligible": {
             "dataType": {
-              "type": "string"
+              "type": "boolean"
             },
-            "displayName": "RubricBreakdown",
-            "rid": "ri.DueDiligenceScorecard.rubricBreakdown",
+            "displayName": "IsCharterEligible",
+            "rid": "ri.DueDiligenceScorecard.isCharterEligible",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "scoredAt": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "ScoredAt",
-            "rid": "ri.DueDiligenceScorecard.scoredAt",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.DueDiligenceScorecard.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.DueDiligenceScorecard.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "riskFlagCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "RiskFlagCount",
+            "rid": "ri.DueDiligenceScorecard.riskFlagCount",
             "status": {
               "type": "active"
             },
@@ -1393,7 +1544,7 @@
     "GrantProposal": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1402,12 +1553,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "scorecard",
-          "cardinality": "ONE",
-          "displayName": "scorecard",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.DueDiligenceScorecard.scorecard-supports-proposal.GrantProposal",
-          "objectTypeApiName": "DueDiligenceScorecard",
+          "apiName": "proposals",
+          "cardinality": "MANY",
+          "displayName": "proposals",
+          "linkTypeRid": "ri.GrantProposal.proposed-for-organization.GranteeOrganization",
+          "objectTypeApiName": "GranteeOrganization",
           "status": "ACTIVE"
         }
       ],
@@ -1415,8 +1565,8 @@
         "aliases": [],
         "apiName": "GrantProposal",
         "datasources": [],
-        "description": "An unsent, structurally-advisory grant proposal draft produced by Tanemaki for a candidate grantee organization.",
-        "displayName": "Grant Proposal Draft",
+        "description": "An unsent, structurally-advisory grant proposal draft for a candidate organization.",
+        "displayName": "Grant Proposal",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1425,24 +1575,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "createdAt": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "CreatedAt",
-            "rid": "ri.GrantProposal.createdAt",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.GrantProposal.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "draftedAt": {
+          "createdAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "DraftedAt",
-            "rid": "ri.GrantProposal.draftedAt",
+            "displayName": "CreatedAt",
+            "rid": "ri.GrantProposal.createdAt",
             "status": {
               "type": "active"
             },
@@ -1497,60 +1647,84 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "granteeOrgId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "GranteeOrgId",
-            "rid": "ri.GrantProposal.granteeOrgId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "isUnsent": {
+          "isDraft": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsUnsent",
-            "rid": "ri.GrantProposal.isUnsent",
+            "displayName": "IsDraft",
+            "rid": "ri.GrantProposal.isDraft",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "proposalStatus": {
+          "narrativeSummary": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ProposalStatus",
-            "rid": "ri.GrantProposal.proposalStatus",
+            "displayName": "NarrativeSummary",
+            "rid": "ri.GrantProposal.narrativeSummary",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "proposedAmount": {
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.GrantProposal.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "proposalTitle": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ProposalTitle",
+            "rid": "ri.GrantProposal.proposalTitle",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "proposedDurationMonths": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "ProposedDurationMonths",
+            "rid": "ri.GrantProposal.proposedDurationMonths",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.GrantProposal.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "requestedAmountUsd": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "ProposedAmount",
-            "rid": "ri.GrantProposal.proposedAmount",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "scorecardId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ScorecardId",
-            "rid": "ri.GrantProposal.scorecardId",
+            "displayName": "RequestedAmountUsd",
+            "rid": "ri.GrantProposal.requestedAmountUsd",
             "status": {
               "type": "active"
             },
@@ -1591,7 +1765,7 @@
     "GranteeOrganization": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1600,28 +1774,56 @@
       },
       "linkTypes": [
         {
-          "apiName": "scorecards",
-          "cardinality": "MANY",
-          "displayName": "scorecards",
-          "linkTypeRid": "ri.GranteeOrganization.grantee-has-scorecard.DueDiligenceScorecard",
+          "apiName": "scoredOrganization",
+          "cardinality": "ONE",
+          "displayName": "scoredOrganization",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.DueDiligenceScorecard.scored-for-organization.GranteeOrganization",
           "objectTypeApiName": "DueDiligenceScorecard",
           "status": "ACTIVE"
         },
         {
-          "apiName": "observations",
-          "cardinality": "MANY",
-          "displayName": "observations",
-          "linkTypeRid": "ri.GranteeOrganization.grantee-has-observation.StewardshipObservation",
+          "apiName": "proposedOrganization",
+          "cardinality": "ONE",
+          "displayName": "proposedOrganization",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.GrantProposal.proposed-for-organization.GranteeOrganization",
+          "objectTypeApiName": "GrantProposal",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "observedOrganization",
+          "cardinality": "ONE",
+          "displayName": "observedOrganization",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.StewardshipObservation.observed-for-organization.GranteeOrganization",
           "objectTypeApiName": "StewardshipObservation",
           "status": "ACTIVE"
         },
         {
-          "apiName": "charterGate",
-          "cardinality": "ONE",
-          "displayName": "charterGate",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.CharterGate.charter-gate-applies-to-grantee.GranteeOrganization",
+          "apiName": "charterGates",
+          "cardinality": "MANY",
+          "displayName": "charterGates",
+          "linkTypeRid": "ri.GranteeOrganization.gated-by-charter.CharterGate",
           "objectTypeApiName": "CharterGate",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.tanemaki-grant-stewardship-to-repository-anchor.GranteeOrganization",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.tanemaki-grant-stewardship-to-canonical-parent.GranteeOrganization",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1629,8 +1831,8 @@
         "aliases": [],
         "apiName": "GranteeOrganization",
         "datasources": [],
-        "description": "A real-world nonprofit or public-benefit organization under evaluation for grant eligibility by the Tanemaki steward.",
-        "displayName": "Candidate Grantee Organization",
+        "description": "A candidate non-profit or public-benefit organization under evaluation for grant eligibility.",
+        "displayName": "Grantee Organization",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1639,6 +1841,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "annualBudgetUsd": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "AnnualBudgetUsd",
+            "rid": "ri.GranteeOrganization.annualBudgetUsd",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.GranteeOrganization.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1687,6 +1913,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "foundingYear": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "FoundingYear",
+            "rid": "ri.GranteeOrganization.foundingYear",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1699,12 +1937,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isNonprofitAligned": {
+          "isTaxExempt": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsNonprofitAligned",
-            "rid": "ri.GranteeOrganization.isNonprofitAligned",
+            "displayName": "IsTaxExempt",
+            "rid": "ri.GranteeOrganization.isTaxExempt",
             "status": {
               "type": "active"
             },
@@ -1723,12 +1961,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "openByDefault": {
+          "missionCategory": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "OpenByDefault",
-            "rid": "ri.GranteeOrganization.openByDefault",
+            "displayName": "MissionCategory",
+            "rid": "ri.GranteeOrganization.missionCategory",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.GranteeOrganization.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1747,24 +1997,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "receiptLegality": {
+          "repositoryAnchorId": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "ReceiptLegality",
-            "rid": "ri.GranteeOrganization.receiptLegality",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "riderNonContradiction": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "RiderNonContradiction",
-            "rid": "ri.GranteeOrganization.riderNonContradiction",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.GranteeOrganization.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1805,19 +2043,29 @@
     "SocialSignal": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
           "propertiesV2": {}
         }
       },
-      "linkTypes": [],
+      "linkTypes": [
+        {
+          "apiName": "evidenceSource",
+          "cardinality": "ONE",
+          "displayName": "evidenceSource",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.DueDiligenceScorecard.evidence-from-signal.SocialSignal",
+          "objectTypeApiName": "DueDiligenceScorecard",
+          "status": "ACTIVE"
+        }
+      ],
       "objectType": {
         "aliases": [],
         "apiName": "SocialSignal",
         "datasources": [],
-        "description": "A social-media or community signal captured by Tanemaki's social_post state machine for contextual awareness during grant evaluation.",
+        "description": "A captured public social or community signal used as evidence in due-diligence evaluation.",
         "displayName": "Social Signal",
         "icon": {
           "color": "#2D72D2",
@@ -1827,6 +2075,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SocialSignal.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "capturedAt": {
             "dataType": {
               "type": "timestamp"
@@ -1857,6 +2117,18 @@
             },
             "displayName": "EgressPermitted",
             "rid": "ri.SocialSignal.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "engagementCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "EngagementCount",
+            "rid": "ri.SocialSignal.engagementCount",
             "status": {
               "type": "active"
             },
@@ -1899,36 +2171,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isActive": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsActive",
-            "rid": "ri.SocialSignal.isActive",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SocialSignal.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "platform": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Platform",
-            "rid": "ri.SocialSignal.platform",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "relatedOrgId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "RelatedOrgId",
-            "rid": "ri.SocialSignal.relatedOrgId",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SocialSignal.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1947,12 +2207,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "signalText": {
+          "signalType": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SignalText",
-            "rid": "ri.SocialSignal.signalText",
+            "displayName": "SignalType",
+            "rid": "ri.SocialSignal.signalType",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sourcePlatform": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SourcePlatform",
+            "rid": "ri.SocialSignal.sourcePlatform",
             "status": {
               "type": "active"
             },
@@ -1993,7 +2265,7 @@
     "StewardshipObservation": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -2002,20 +2274,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "granteeOrg",
-          "cardinality": "ONE",
-          "displayName": "granteeOrg",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.GranteeOrganization.grantee-has-observation.StewardshipObservation",
-          "objectTypeApiName": "GranteeOrganization",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "contributingScorecards",
+          "apiName": "observations",
           "cardinality": "MANY",
-          "displayName": "contributingScorecards",
-          "linkTypeRid": "ri.StewardshipObservation.observation-feeds-scorecard.DueDiligenceScorecard",
-          "objectTypeApiName": "DueDiligenceScorecard",
+          "displayName": "observations",
+          "linkTypeRid": "ri.StewardshipObservation.observed-for-organization.GranteeOrganization",
+          "objectTypeApiName": "GranteeOrganization",
           "status": "ACTIVE"
         }
       ],
@@ -2023,7 +2286,7 @@
         "aliases": [],
         "apiName": "StewardshipObservation",
         "datasources": [],
-        "description": "A disclosed public-evidence observation from the observatory lineage used as input to due-diligence scoring.",
+        "description": "A recorded observation by the stewardship organ about a grantee organization's conduct or status.",
         "displayName": "Stewardship Observation",
         "icon": {
           "color": "#2D72D2",
@@ -2033,6 +2296,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.StewardshipObservation.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -2069,18 +2344,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "evidenceUrl": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "EvidenceUrl",
-            "rid": "ri.StewardshipObservation.evidenceUrl",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -2105,12 +2368,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isPublic": {
+          "isResolved": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsPublic",
-            "rid": "ri.StewardshipObservation.isPublic",
+            "displayName": "IsResolved",
+            "rid": "ri.StewardshipObservation.isResolved",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "narrative": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Narrative",
+            "rid": "ri.StewardshipObservation.narrative",
             "status": {
               "type": "active"
             },
@@ -2141,24 +2416,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "observedOrgId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ObservedOrgId",
-            "rid": "ri.StewardshipObservation.observedOrgId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.StewardshipObservation.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "sourceLineage": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SourceLineage",
-            "rid": "ri.StewardshipObservation.sourceLineage",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.StewardshipObservation.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "severity": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Severity",
+            "rid": "ri.StewardshipObservation.severity",
             "status": {
               "type": "active"
             },
@@ -2195,54 +2482,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "tanemakiGrantStewardshipGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "tanemakiGrantStewardshipGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.tanemaki-grant-stewardship-to-repository-anchor.GranteeOrganization",
+          "objectTypeApiName": "GranteeOrganization",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "tanemakiGrantStewardshipDomainItems",
+          "cardinality": "MANY",
+          "displayName": "tanemakiGrantStewardshipDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.tanemaki-grant-stewardship-to-canonical-parent.GranteeOrganization",
+          "objectTypeApiName": "GranteeOrganization",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiTanemaki",
-    "description": "Public fund grant-evaluation and proposal-drafting ontology that screens candidate grantee organizations against charter eligibility gates, produces due-diligence scorecards, and drafts structurally-a",
-    "displayName": "Tanemaki Grant Stewardship Ontology",
+    "description": "Ontology for screening candidate grantee organizations against charter eligibility, scoring due-diligence rubrics, and drafting structurally-advisory grant proposals within the Tanemaki public fund st",
+    "displayName": "Tanemaki Public Fund Grant Stewardship",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-tanemaki-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

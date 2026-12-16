@@ -2,7 +2,6 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { GranteeOrganization } from './GranteeOrganization.js';
-import type { DueDiligenceScorecard } from './DueDiligenceScorecard.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,26 +17,33 @@ import type {
 
 export namespace StewardshipObservation {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
-    | 'evidenceUrl'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isPublic'
+    | 'isResolved'
+    | 'narrative'
     | 'observationType'
     | 'observedAt'
-    | 'observedOrgId'
-    | 'sourceLineage'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'severity'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly contributingScorecards: DueDiligenceScorecard.ObjectSet;
-    readonly granteeOrg: $SingleLinkAccessor<GranteeOrganization>;
+    readonly observations: GranteeOrganization.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -59,12 +65,6 @@ export namespace StewardshipObservation {
     /**
      *   property status: active
      *
-     *   display name: 'EvidenceUrl'
-     */
-    readonly evidenceUrl: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -77,9 +77,15 @@ export namespace StewardshipObservation {
     /**
      *   property status: active
      *
-     *   display name: 'IsPublic'
+     *   display name: 'IsResolved'
      */
-    readonly isPublic: $PropType['boolean'] | undefined;
+    readonly isResolved: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Narrative'
+     */
+    readonly narrative: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -95,15 +101,21 @@ export namespace StewardshipObservation {
     /**
      *   property status: active
      *
-     *   display name: 'ObservedOrgId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly observedOrgId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SourceLineage'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly sourceLineage: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Severity'
+     */
+    readonly severity: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -146,7 +158,7 @@ export interface StewardshipObservation extends $ObjectTypeDefinition {
     strictProps: StewardshipObservation.StrictProps;
     requiredProps: 'entityId';
     apiName: 'StewardshipObservation';
-    description: 'A disclosed public-evidence observation from the observatory lineage used as input to due-diligence scoring.';
+    description: "A recorded observation by the stewardship organ about a grantee organization's conduct or status.";
     displayName: 'Stewardship Observation';
     icon: {
       type: 'blueprint';
@@ -155,19 +167,24 @@ export interface StewardshipObservation extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      contributingScorecards: $ObjectMetadata.Link<DueDiligenceScorecard, true>;
-      granteeOrg: $ObjectMetadata.Link<GranteeOrganization, false>;
+      observations: $ObjectMetadata.Link<GranteeOrganization, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -189,12 +206,6 @@ export interface StewardshipObservation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EvidenceUrl'
-       */
-      evidenceUrl: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -207,9 +218,15 @@ export interface StewardshipObservation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsPublic'
+       *   display name: 'IsResolved'
        */
-      isPublic: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isResolved: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Narrative'
+       */
+      narrative: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -225,15 +242,21 @@ export interface StewardshipObservation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ObservedOrgId'
+       *   display name: 'OntologyVerificationState'
        */
-      observedOrgId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SourceLineage'
+       *   display name: 'RepositoryAnchorId'
        */
-      sourceLineage: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Severity'
+       */
+      severity: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

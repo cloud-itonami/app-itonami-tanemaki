@@ -1,6 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
+import type { DueDiligenceScorecard } from './DueDiligenceScorecard.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,23 +17,33 @@ import type {
 
 export namespace SocialSignal {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'capturedAt'
     | 'createdAt'
     | 'egressPermitted'
+    | 'engagementCount'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
-    | 'platform'
-    | 'relatedOrgId'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'sentimentScore'
-    | 'signalText'
+    | 'signalType'
+    | 'sourcePlatform'
     | 'updatedAt'
     | 'validationDigest';
 
-  export type Links = {};
+  export interface Links {
+    readonly evidenceSource: $SingleLinkAccessor<DueDiligenceScorecard>;
+  }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -54,6 +65,12 @@ export namespace SocialSignal {
     /**
      *   property status: active
      *
+     *   display name: 'EngagementCount'
+     */
+    readonly engagementCount: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'EntityId'
      */
     readonly entityId: $PropType['string'];
@@ -72,21 +89,15 @@ export namespace SocialSignal {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Platform'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly platform: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'RelatedOrgId'
-     */
-    readonly relatedOrgId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -96,9 +107,15 @@ export namespace SocialSignal {
     /**
      *   property status: active
      *
-     *   display name: 'SignalText'
+     *   display name: 'SignalType'
      */
-    readonly signalText: $PropType['string'] | undefined;
+    readonly signalType: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SourcePlatform'
+     */
+    readonly sourcePlatform: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -141,7 +158,7 @@ export interface SocialSignal extends $ObjectTypeDefinition {
     strictProps: SocialSignal.StrictProps;
     requiredProps: 'entityId';
     apiName: 'SocialSignal';
-    description: "A social-media or community signal captured by Tanemaki's social_post state machine for contextual awareness during grant evaluation.";
+    description: 'A captured public social or community signal used as evidence in due-diligence evaluation.';
     displayName: 'Social Signal';
     icon: {
       type: 'blueprint';
@@ -150,16 +167,24 @@ export interface SocialSignal extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
-    links: {};
+    links: {
+      evidenceSource: $ObjectMetadata.Link<DueDiligenceScorecard, false>;
+    };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -181,6 +206,12 @@ export interface SocialSignal extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EngagementCount'
+       */
+      engagementCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'EntityId'
        */
       entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
@@ -199,21 +230,15 @@ export interface SocialSignal extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'OntologyVerificationState'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Platform'
+       *   display name: 'RepositoryAnchorId'
        */
-      platform: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'RelatedOrgId'
-       */
-      relatedOrgId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -223,9 +248,15 @@ export interface SocialSignal extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'SignalText'
+       *   display name: 'SignalType'
        */
-      signalText: $PropertyDef<'string', 'nullable', 'single'>;
+      signalType: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SourcePlatform'
+       */
+      sourcePlatform: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -11,6 +11,18 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace screenGranteeEligibility {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    annualBudgetUsd: {
+      displayName: 'AnnualBudgetUsd';
+      multiplicity: false;
+      nullable: true;
+      type: 'double';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -35,16 +47,22 @@ export namespace screenGranteeEligibility {
       nullable: false;
       type: 'string';
     };
+    foundingYear: {
+      displayName: 'FoundingYear';
+      multiplicity: false;
+      nullable: true;
+      type: 'integer';
+    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    isNonprofitAligned: {
-      displayName: 'IsNonprofitAligned';
+    isTaxExempt: {
+      displayName: 'IsTaxExempt';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'boolean';
     };
     jurisdiction: {
@@ -53,11 +71,17 @@ export namespace screenGranteeEligibility {
       nullable: false;
       type: 'string';
     };
-    openByDefault: {
-      displayName: 'OpenByDefault';
+    missionCategory: {
+      displayName: 'MissionCategory';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
     orgName: {
       displayName: 'OrgName';
@@ -65,17 +89,11 @@ export namespace screenGranteeEligibility {
       nullable: false;
       type: 'string';
     };
-    receiptLegality: {
-      displayName: 'ReceiptLegality';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
-    };
-    riderNonContradiction: {
-      displayName: 'RiderNonContradiction';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -92,9 +110,13 @@ export namespace screenGranteeEligibility {
   };
 
   /**
-   * Runs all six hard charter gates (S1–S6) against a candidate grantee organization and updates the boolean gate-pass properties.
+   * Evaluates a grantee organization against all mandatory charter gates and sets the isCharterEligible flag.
    */
   export interface Params {
+    readonly annualBudgetUsd?: ActionParam.PrimitiveType<'double'> | null;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -103,19 +125,21 @@ export namespace screenGranteeEligibility {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
+    readonly foundingYear?: ActionParam.PrimitiveType<'integer'> | null;
+
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isNonprofitAligned: ActionParam.PrimitiveType<'boolean'>;
+    readonly isTaxExempt?: ActionParam.PrimitiveType<'boolean'> | null;
 
     readonly jurisdiction: ActionParam.PrimitiveType<'string'>;
 
-    readonly openByDefault?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly missionCategory: ActionParam.PrimitiveType<'string'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly orgName: ActionParam.PrimitiveType<'string'>;
 
-    readonly receiptLegality?: ActionParam.PrimitiveType<'boolean'> | null;
-
-    readonly riderNonContradiction?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +149,7 @@ export namespace screenGranteeEligibility {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Runs all six hard charter gates (S1–S6) against a candidate grantee organization and updates the boolean gate-pass properties.
+     * Evaluates a grantee organization against all mandatory charter gates and sets the isCharterEligible flag.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: screenGranteeEligibility.Params,
@@ -140,30 +164,33 @@ export namespace screenGranteeEligibility {
 }
 
 /**
- * Runs all six hard charter gates (S1–S6) against a candidate grantee organization and updates the boolean gate-pass properties.
+ * Evaluates a grantee organization against all mandatory charter gates and sets the isCharterEligible flag.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"double">} [annualBudgetUsd]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
+ * @param {ActionParam.PrimitiveType<"integer">} [foundingYear]
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} isNonprofitAligned
+ * @param {ActionParam.PrimitiveType<"boolean">} [isTaxExempt]
  * @param {ActionParam.PrimitiveType<"string">} jurisdiction
- * @param {ActionParam.PrimitiveType<"boolean">} [openByDefault]
+ * @param {ActionParam.PrimitiveType<"string">} missionCategory
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"string">} orgName
- * @param {ActionParam.PrimitiveType<"boolean">} [receiptLegality]
- * @param {ActionParam.PrimitiveType<"boolean">} [riderNonContradiction]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface screenGranteeEligibility extends ActionDefinition<screenGranteeEligibility.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'screenGranteeEligibility';
-    description: 'Runs all six hard charter gates (S1–S6) against a candidate grantee organization and updates the boolean gate-pass properties.';
+    description: 'Evaluates a grantee organization against all mandatory charter gates and sets the isCharterEligible flag.';
     displayName: 'Screen Grantee Eligibility';
     modifiedEntities: {
       GranteeOrganization: {

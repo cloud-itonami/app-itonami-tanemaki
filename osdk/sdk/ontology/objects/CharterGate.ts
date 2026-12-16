@@ -17,42 +17,38 @@ import type {
 
 export namespace CharterGate {
   export type PropertyKeys =
-    | 'charterAnchor'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'description'
     | 'egressPermitted'
     | 'entityId'
+    | 'evaluationCriteria'
     | 'executionMode'
-    | 'gateCode'
-    | 'gateLabel'
+    | 'gateCategory'
+    | 'gateName'
     | 'governanceStatus'
-    | 'isHardGate'
+    | 'isRequired'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly screenedGrantees: GranteeOrganization.ObjectSet;
+    readonly gatingCharter: $SingleLinkAccessor<GranteeOrganization>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CharterAnchor'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly charterAnchor: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'Description'
-     */
-    readonly description: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -68,21 +64,27 @@ export namespace CharterGate {
     /**
      *   property status: active
      *
+     *   display name: 'EvaluationCriteria'
+     */
+    readonly evaluationCriteria: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'GateCode'
+     *   display name: 'GateCategory'
      */
-    readonly gateCode: $PropType['string'] | undefined;
+    readonly gateCategory: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'GateLabel'
+     *   display name: 'GateName'
      */
-    readonly gateLabel: $PropType['string'] | undefined;
+    readonly gateName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -92,9 +94,21 @@ export namespace CharterGate {
     /**
      *   property status: active
      *
-     *   display name: 'IsHardGate'
+     *   display name: 'IsRequired'
      */
-    readonly isHardGate: $PropType['boolean'] | undefined;
+    readonly isRequired: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,8 +151,8 @@ export interface CharterGate extends $ObjectTypeDefinition {
     strictProps: CharterGate.StrictProps;
     requiredProps: 'entityId';
     apiName: 'CharterGate';
-    description: 'A single hard eligibility gate (S1–S6) defined in the Tanemaki charter, used to screen grantee organizations.';
-    displayName: 'Charter Eligibility Gate';
+    description: 'A hard eligibility screen derived from the fund charter that a grantee organization must pass.';
+    displayName: 'Charter Gate';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,13 +160,13 @@ export interface CharterGate extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      screenedGrantees: $ObjectMetadata.Link<GranteeOrganization, true>;
+      gatingCharter: $ObjectMetadata.Link<GranteeOrganization, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -161,21 +175,15 @@ export interface CharterGate extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CharterAnchor'
+       *   display name: 'CanonicalTargetId'
        */
-      charterAnchor: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'Description'
-       */
-      description: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,21 +199,27 @@ export interface CharterGate extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EvaluationCriteria'
+       */
+      evaluationCriteria: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'GateCode'
+       *   display name: 'GateCategory'
        */
-      gateCode: $PropertyDef<'string', 'nullable', 'single'>;
+      gateCategory: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'GateLabel'
+       *   display name: 'GateName'
        */
-      gateLabel: $PropertyDef<'string', 'nullable', 'single'>;
+      gateName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -215,9 +229,21 @@ export interface CharterGate extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsHardGate'
+       *   display name: 'IsRequired'
        */
-      isHardGate: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isRequired: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
